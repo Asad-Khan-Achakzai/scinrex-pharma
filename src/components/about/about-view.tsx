@@ -14,8 +14,10 @@ function paragraph(blocks: TextBlock[] | undefined): string | undefined {
 
 function leadAndRest(item: string): { lead: string; rest: string } {
   const match = /^(.+?\.)\s+([\s\S]+)$/.exec(item);
-  if (!match) return { lead: item, rest: '' };
-  return { lead: match[1], rest: match[2] };
+  const lead = match?.[1];
+  const rest = match?.[2];
+  if (!lead || !rest) return { lead: item, rest: '' };
+  return { lead, rest };
 }
 
 function OwnerMark({ name }: { name: string }) {
