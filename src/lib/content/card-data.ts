@@ -16,6 +16,8 @@ export type ProductCardData = {
   /** Ingredient names, for search only. */
   ingredients: string[];
   launchDate?: string;
+  /** Draft shown for review. Not a sign that the content is approved. */
+  pendingConfirmation?: boolean;
 };
 
 export function toCardData(product: Product, categories: Category[]): ProductCardData {
@@ -31,5 +33,6 @@ export function toCardData(product: Product, categories: Category[]): ProductCar
     image: product.images.primary,
     ingredients: product.composition?.items.map((item) => item.name) ?? [],
     launchDate: product.launchDate,
+    pendingConfirmation: product.status === 'draft',
   };
 }

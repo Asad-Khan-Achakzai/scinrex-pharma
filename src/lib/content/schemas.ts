@@ -103,6 +103,11 @@ export const productSchema = z.strictObject({
   slug: slugSchema,
   previousSlugs: z.array(slugSchema).default([]),
   status: z.enum(['draft', 'published', 'discontinued']),
+  /**
+   * Lists a draft in the production catalogue for client review.
+   * It does not record medical approval and does not satisfy publication.
+   */
+  clientReview: z.boolean().default(false),
   successorId: productIdSchema.optional(),
 
   /* Naming */

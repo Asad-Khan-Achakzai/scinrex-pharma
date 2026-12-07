@@ -14,9 +14,7 @@ import { Breadcrumb, type Crumb } from '@/components/ui/breadcrumb';
 import { ButtonLink } from '@/components/ui/button';
 import { InfoChip } from '@/components/ui/chip';
 import { Notice } from '@/components/ui/notice';
-import { PendingContent } from '@/components/ui/pending-content';
 import { TextBlocks } from '@/components/ui/text-blocks';
-import { publishProblems } from '@/lib/content/approval';
 import { toCardData } from '@/lib/content/card-data';
 import { getPublicFileSize } from '@/lib/content/documents';
 import { documentTypeLabel, dosageFormLabel, formatDate, formatFileSize, languageLabel } from '@/lib/content/labels';
@@ -57,7 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: product.seo?.description ?? product.shortDescription,
     path: `/products/${product.slug}`,
     image: product.seo?.image ?? product.images.primary,
-    noindex: product.status === 'discontinued',
+    noindex: product.status !== 'published',
   });
 }
 
@@ -108,7 +106,7 @@ export default async function ProductPage({ params }: PageProps) {
     { label: product.name, href: `/products/${product.slug}` },
   ];
 
-  const draftProblems = product.status === 'draft' ? publishProblems(product) : [];
+  const imagesAreProvisional = images.some((image) => image.provisional);
 
   return (
     <main id="main" tabIndex={-1} className="flex-1 outline-none" data-jump-nav data-product-id={product.id}>
@@ -141,6 +139,11 @@ export default async function ProductPage({ params }: PageProps) {
           {/* Gallery: sticky in the first column on desktop. */}
           <div className="lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]">
             <ProductGallery images={images} productName={product.name} />
+            {imagesAreProvisional ? (
+              <p className="type-small mt-3 text-secondary">
+                These photographs are provisional and are pending final pack images.
+              </p>
+            ) : null}
           </div>
 
           <div className="mt-8 min-w-0 lg:mt-0">
@@ -233,10 +236,13 @@ export default async function ProductPage({ params }: PageProps) {
               ) : null}
             </div>
 
-            {draftProblems.length > 0 ? (
-              <PendingContent className="mt-6">
-                This product is a draft and will not appear on the live site. {draftProblems.join(' ')}
-              </PendingContent>
+            {product.status === 'draft' ? (
+              <Notice tone="warning" title="Pending client confirmation" className="mt-6">
+                <p>
+                  Shown for review. This is not an approved final version. Medical details remain pending
+                  confirmation, and the photographs are not final pack images.
+                </p>
+              </Notice>
             ) : null}
 
             {/* ---------- Jump navigation ---------- */}
@@ -422,9 +428,9 @@ export default async function ProductPage({ params }: PageProps) {
                 Information last reviewed {formatDate(product.approval.approvedOn)}. Revision {product.revision}.
               </p>
             ) : (
-              <PendingContent className="mt-2">
-                This information has not been reviewed and approved by the company.
-              </PendingContent>
+              <p className="type-small border-t border-default pt-6 text-muted">
+                This information has not been reviewed or approved by the company.
+              </p>
             )}
           </div>
         </div>

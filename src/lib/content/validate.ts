@@ -109,6 +109,9 @@ export function validateContent(
     } else if (problems.length > 0) {
       warnings.push(`${where} is a draft and is not ready to publish: ${problems.join(' ')}`);
     }
+    if (product.status === 'draft' && product.clientReview) {
+      warnings.push(`${where} is listed for client review and has not been medically approved.`);
+    }
 
     if ([product.images.primary, ...product.images.gallery].some((image) => image?.provisional)) {
       warnings.push(`${where}: uses provisional images.`);
@@ -152,7 +155,11 @@ export function validateContent(
       errors.push(`Production build: ${problem}`);
     }
     if (!products.some((p) => p.status === 'published')) {
-      warnings.push('Production build: no product is published, so the catalogue will be empty.');
+      warnings.push(
+        products.some((p) => p.status === 'draft' && p.clientReview)
+          ? 'Production build: no product is published. Drafts marked for client review are listed and are not medically approved.'
+          : 'Production build: no product is published, so the catalogue will be empty.',
+      );
     }
   }
 

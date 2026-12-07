@@ -28,9 +28,12 @@ function byOrder<T extends { sortOrder?: number; order?: number; name?: string }
   return first - second || (a.name ?? '').localeCompare(b.name ?? '');
 }
 
-/** Listed in the catalogue, categories and homepage. */
+/**
+ * Listed in the catalogue, categories and homepage.
+ * A draft stays hidden on the live site unless it is explicitly marked for client review.
+ */
 function isListed(product: Product): boolean {
-  return product.status === 'published' || (product.status === 'draft' && includeDrafts());
+  return product.status === 'published' || (product.status === 'draft' && (includeDrafts() || product.clientReview));
 }
 
 /** Has a page of its own. Discontinued products keep theirs so printed QR codes never break. */

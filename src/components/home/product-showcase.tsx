@@ -140,6 +140,9 @@ function Spotlight({ product }: { product: Product }) {
           </Link>
         </h3>
         {product.genericName ? <p className="mt-2 text-secondary">{product.genericName}</p> : null}
+        {product.status === 'draft' ? (
+          <p className="type-small mt-3 text-secondary">Pending confirmation. Not an approved final version.</p>
+        ) : null}
         {product.tagline ? <p className="type-label mt-3 text-brand">{product.tagline}</p> : null}
         {product.highlights.length > 0 ? (
           <ul className="mt-5 space-y-2">

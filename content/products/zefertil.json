@@ -3,6 +3,7 @@
   "slug": "zefertil",
   "previousSlugs": [],
   "status": "draft",
+  "clientReview": true,
 
   "name": "Zefertil",
   "nameUrdu": "زیفرٹیل ساشے",
@@ -17,6 +18,22 @@
     "Promotes Healthy Ovarian function & Egg Quality"
   ],
 
+  "composition": {
+    "servingLabel": "Named on the front panel",
+    "items": [
+      { "name": "Myo-Inositol" },
+      { "name": "D-Chiro-Inositol" },
+      { "name": "L-Methyl Folate" },
+      { "name": "CoQ10" },
+      { "name": "Omega 3" },
+      { "name": "Chormium", "note": "Spelling as printed on the front panel." },
+      { "name": "Magnesium" },
+      { "name": "L-Arginine" },
+      { "name": "Vitamin D3" },
+      { "name": "Vitamin B12" }
+    ],
+    "footnote": "These names are the front-panel key-ingredient list. The detailed composition panel could not be read, so quantities are pending confirmation. This is not an approved composition."
+  },
   "directions": [
     {
       "type": "paragraph",

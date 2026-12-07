@@ -57,6 +57,9 @@ export function ProductCard({ product, headingAs: Heading = 'h3', sizes = CARD_I
           </Link>
         </Heading>
         {product.genericName ? <p className="type-small mt-1 text-secondary">{product.genericName}</p> : null}
+        {product.pendingConfirmation ? (
+          <p className="type-small mt-2 text-secondary">Pending confirmation</p>
+        ) : null}
         {product.shortDescription ? (
           <p className="type-small mt-3 line-clamp-2 text-secondary">{product.shortDescription}</p>
         ) : null}

@@ -13,6 +13,8 @@ export type RedirectInput = {
   slug: string;
   previousSlugs: string[];
   status: 'draft' | 'published' | 'discontinued';
+  /** A draft the company has asked to show for review. Not a medical approval. */
+  clientReview?: boolean;
 };
 
 /** A redirect kept for a QR code or link that was printed before this site existed. */
@@ -46,7 +48,9 @@ export function buildRedirects(
   legacy: LegacyRedirect[],
   options: { includeDrafts: boolean },
 ): RedirectRule[] {
-  const visible = products.filter((p) => options.includeDrafts || p.status !== 'draft');
+  const visible = products.filter(
+    (p) => options.includeDrafts || p.status !== 'draft' || p.clientReview === true,
+  );
   const byId = new Map(visible.map((p) => [p.id, p]));
   const rules: RedirectRule[] = [];
 
@@ -141,6 +145,7 @@ export function loadRedirectInputs(rootDir: string = process.cwd()): {
         slug: String(raw.slug),
         previousSlugs: Array.isArray(raw.previousSlugs) ? raw.previousSlugs.map(String) : [],
         status: raw.status === 'published' || raw.status === 'discontinued' ? raw.status : 'draft',
+        clientReview: raw.clientReview === true,
       };
     });
 

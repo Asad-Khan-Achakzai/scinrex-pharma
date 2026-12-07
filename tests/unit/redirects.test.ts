@@ -28,6 +28,19 @@ describe('buildRedirects', () => {
     expect(rules.some((rule) => rule.source === '/q/w6pd2')).toBe(false);
   });
 
+  it('keeps a client-review draft reachable without treating it as published', () => {
+    const rules = buildRedirects(
+      [{ id: 'h4tq8', slug: 'zefertil', previousSlugs: [], status: 'draft', clientReview: true }],
+      [],
+      { includeDrafts: false },
+    );
+    expect(rules).toContainEqual({
+      source: '/q/h4tq8',
+      destination: '/products/zefertil',
+      permanent: false,
+    });
+  });
+
   it('adds legacy redirects for printed addresses the company controls', () => {
     const rules = buildRedirects(products, [{ source: '/scinex-d', productId: 'w6pd2' }], {
       includeDrafts: true,

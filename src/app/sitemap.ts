@@ -43,8 +43,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // Published products only. Discontinued products stay reachable but are excluded.
-  for (const product of products.filter((item) => item.status === 'published' || item.status === 'draft')) {
+  // Published products only. Drafts shown for client review stay reachable but are not listed for search.
+  for (const product of products.filter((item) => item.status === 'published')) {
     // Draft products appear only in preview builds (repository already filters).
     if (product.status === 'discontinued') continue;
     entries.push({
