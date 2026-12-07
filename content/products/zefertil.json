@@ -1,0 +1,48 @@
+{
+  "id": "h4tq8",
+  "slug": "zefertil",
+  "previousSlugs": [],
+  "status": "draft",
+
+  "name": "Zefertil",
+  "nameUrdu": "زیفرٹیل ساشے",
+  "genericName": "Women's Fertility Support",
+
+  "categoryId": "womens-health",
+  "dosageForm": "sachet",
+
+  "highlights": [
+    "Promotes Insulin Sensitivity",
+    "Support Normal Hormone levels",
+    "Promotes Healthy Ovarian function & Egg Quality"
+  ],
+
+  "directions": [
+    {
+      "type": "paragraph",
+      "text": "Dissolve 1 sachet in 1 glass of water and drink completely. To be taken orally."
+    }
+  ],
+  "dosage": [{ "type": "paragraph", "text": "1-2 Sachet per day, or as directed by the physician." }],
+  "warnings": ["Keep out of the reach of children."],
+  "storage": ["Protect from light, heat and moisture.", "Store below 30°C."],
+
+  "variants": [{ "id": "10-sachets", "label": "10 Sachets", "packSize": "10 Sachets" }],
+
+  "images": {
+    "primary": {
+      "src": "/images/products/zefertil/front-panel.jpg",
+      "alt": "Front panel of the Zefertil carton, 10 sachets",
+      "width": 550,
+      "height": 346,
+      "provisional": true
+    },
+    "gallery": []
+  },
+
+  "manufacturedForId": "scinrex-pharma",
+
+  "featured": true,
+  "sortOrder": 10,
+  "revision": 0
+}

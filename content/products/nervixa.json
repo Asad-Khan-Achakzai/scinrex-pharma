@@ -1,0 +1,58 @@
+{
+  "id": "m9c3x",
+  "slug": "nervixa",
+  "previousSlugs": [],
+  "status": "draft",
+
+  "name": "Nervixa",
+  "nameUrdu": "نرویکسا",
+  "genericName": "L-methylfolate as Calcium + Pyridoxal 5 Phosphate & Methylcobalamin",
+
+  "categoryId": "vitamins-supplements",
+  "dosageForm": "tablet",
+  "regulatoryStatement": "Nutraceutical product-Not for treatment of any disease.",
+
+  "composition": {
+    "servingLabel": "Each Tablet Contains",
+    "items": [
+      { "name": "L-Methylfolate as Calcium", "amount": "6", "unit": "mg" },
+      { "name": "Pyridoxal-5-Phosphate", "amount": "35", "unit": "mg" },
+      { "name": "Methylcobalamin", "amount": "2", "unit": "mg" }
+    ]
+  },
+  "dosage": [{ "type": "paragraph", "text": "Use as directed by a qualified physician." }],
+  "storage": [
+    "Store Below 30°C",
+    "Avoid Exposure to sunlight, Heat and Moisture.",
+    "Keep all medicines out of the reach of Children."
+  ],
+
+  "variants": [{ "id": "2x10-tablets", "label": "2x10 Tablets", "packSize": "2x10 Tablets" }],
+
+  "images": {
+    "primary": {
+      "src": "/images/products/nervixa/packshot.jpg",
+      "alt": "Nervixa carton, 2x10 tablets",
+      "width": 1600,
+      "height": 1200,
+      "provisional": true
+    },
+    "gallery": [
+      {
+        "src": "/images/products/nervixa/front-panel.jpg",
+        "alt": "Front panel of the Nervixa carton",
+        "width": 1062,
+        "height": 487,
+        "provisional": true
+      }
+    ]
+  },
+
+  "manufacturedById": "sois-life-sciences",
+  "manufacturedForId": "scinrex-pharma",
+  "registration": { "label": "C.E. & P.E. No", "value": "000901522838", "display": false },
+
+  "featured": true,
+  "sortOrder": 20,
+  "revision": 0
+}

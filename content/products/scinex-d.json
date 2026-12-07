@@ -1,0 +1,65 @@
+{
+  "id": "w6pd2",
+  "slug": "scinex-d",
+  "previousSlugs": [],
+  "status": "draft",
+
+  "name": "Scinex-D",
+  "nameUrdu": "سائنیکس-ڈی",
+  "genericName": "Colecalciferol",
+  "tagline": "Super Immune Support",
+
+  "categoryId": "vitamins-supplements",
+  "dosageForm": "softgel-capsule",
+  "regulatoryStatement": "Nutraceutical product-Not for treatment of any disease.",
+
+  "composition": {
+    "servingLabel": "Each Softgel Capsule Contains",
+    "items": [
+      { "name": "Vitamin D3", "form": "Cholecalceferol", "amount": "200,000", "unit": "IU" },
+      { "name": "Vitamin K2", "form": "Menaquinone", "amount": "120", "unit": "mcg" }
+    ]
+  },
+  "dosage": [
+    {
+      "type": "paragraph",
+      "text": "As prescribed or directed by a healthcare practitioner. (It is advised to have serum Vitamin D3 level checked prior to taking Scinex D softgel)."
+    }
+  ],
+  "warnings": ["For oral use only"],
+  "storage": [
+    "Store away from heat, light and moisture.",
+    "Store in a cool and dry place below 25°C.",
+    "Refrigeration is recommended in hot climate.",
+    "Keep out of reach of children."
+  ],
+
+  "variants": [{ "id": "1x1-softgel-capsule", "label": "1x1 Softgel Capsule", "packSize": "1x1 Softgel Capsule" }],
+
+  "images": {
+    "primary": {
+      "src": "/images/products/scinex-d/packshot.jpg",
+      "alt": "Scinex-D carton, 1x1 softgel capsule",
+      "width": 1533,
+      "height": 1026,
+      "provisional": true
+    },
+    "gallery": [
+      {
+        "src": "/images/products/scinex-d/front-panel.jpg",
+        "alt": "Front panel of the Scinex-D carton",
+        "width": 891,
+        "height": 568,
+        "provisional": true
+      }
+    ]
+  },
+
+  "manufacturedById": "sois-life-sciences",
+  "manufacturedForId": "scinrex-pharma",
+  "registration": { "label": "C.E. & P.E. No", "value": "000901522839", "display": false },
+
+  "featured": true,
+  "sortOrder": 30,
+  "revision": 0
+}

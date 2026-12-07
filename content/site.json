@@ -1,0 +1,11 @@
+{
+  "name": "Scinrex Pharma",
+  "organizationId": "scinrex-pharma",
+  "description": "Scinrex Pharma provides pharmaceutical product information for consumers and healthcare professionals.",
+  "contact": {
+    "addressLines": ["Plot-25, Block-3 BMCHS,", "Shaheed-e-Millat Expressway,", "Karachi, Pakistan"]
+  },
+  "social": [],
+  "trustItems": [],
+  "footerDisclaimer": "Product information on this website is for general reference. Always follow the advice of a qualified healthcare professional and the information printed on the pack."
+}

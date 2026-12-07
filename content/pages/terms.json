@@ -1,0 +1,81 @@
+{
+  "status": "draft",
+  "title": "Terms of use",
+  "summary": "The terms that apply when you use this website.",
+  "sections": [
+    {
+      "id": "about-this-website",
+      "title": "About this website",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "This website is operated by Scinrex Pharma, Karachi, Pakistan. By using it you accept these terms."
+        }
+      ]
+    },
+    {
+      "id": "product-information",
+      "title": "Product information",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Product pages give general information about our products. They are not medical advice and do not replace the advice of a doctor, pharmacist or other qualified healthcare professional."
+        },
+        {
+          "type": "paragraph",
+          "text": "Always read the label and any leaflet supplied with a product. If the information on this website differs from the information on your pack, follow the pack and contact us."
+        }
+      ]
+    },
+    {
+      "id": "no-sales",
+      "title": "No online sales",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Products cannot be bought through this website. Nothing on it is an offer to sell."
+        }
+      ]
+    },
+    {
+      "id": "intellectual-property",
+      "title": "Names, logos and content",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "The names, logos, packaging designs, text and images on this website belong to Scinrex Pharma or are used with permission. They may not be reused without written permission."
+        }
+      ]
+    },
+    {
+      "id": "external-links",
+      "title": "Links to other websites",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "This website may link to websites run by others. We are not responsible for their content."
+        }
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "We may update this website and these terms. The current version is the one published on this page."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Questions about these terms can be sent using the details on the contact page."
+        }
+      ]
+    }
+  ]
+}

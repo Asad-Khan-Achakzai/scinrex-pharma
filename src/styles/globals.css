@@ -1,0 +1,1414 @@
+@import 'tailwindcss';
+
+/*
+ * Scinrex Pharma design tokens (plan Section 4).
+ *
+ * Only the three logo colours (blue 600, cyan 500, ink) and Poppins are
+ * verified brand facts. Every other value is derived from them and is
+ * confirmed at the design review.
+ *
+ * Components use the role tokens (bg-page, text-secondary, border-default...),
+ * not the raw scales.
+ */
+
+@theme {
+  /* ---------- Colour scales ---------- */
+  --color-*: initial;
+  --color-white: #ffffff;
+
+  /* Primary: royal blue. 600 is the logo colour. */
+  --color-blue-50: #f3f6fc;
+  --color-blue-100: #e3eaf7;
+  --color-blue-200: #c5d2ee;
+  --color-blue-300: #98aedf;
+  --color-blue-400: #6381c8;
+  --color-blue-500: #3c5db3;
+  --color-blue-600: #21409a;
+  --color-blue-700: #1b3580;
+  --color-blue-800: #152a66;
+
+  /* Secondary: deep navy, for dark surfaces. */
+  --color-navy-900: #0f1f4b;
+  --color-navy-950: #0a1533;
+
+  /* Accent: cyan. 500 is the logo colour. Never used for text on light surfaces. */
+  --color-cyan-50: #eef8fd;
+  --color-cyan-100: #d7effa;
+  --color-cyan-200: #aedff5;
+  --color-cyan-300: #7dccef;
+  --color-cyan-400: #4dbbe8;
+  --color-cyan-500: #29abe2;
+  --color-cyan-600: #1a8fc4;
+  --color-cyan-700: #13719c;
+  --color-cyan-800: #0f5878;
+
+  /* Neutrals. Ink is the logo near-black. */
+  --color-ink: #231f20;
+  --color-neutral-700: #45474f;
+  --color-neutral-600: #5a5d68;
+  --color-neutral-500: #6b6f7c;
+  --color-neutral-400: #8d919d;
+  --color-neutral-300: #c8ccd5;
+  --color-neutral-200: #e2e5eb;
+  --color-neutral-100: #f0f2f5;
+  --color-neutral-50: #f7f8fa;
+
+  /* Semantic */
+  --color-success: #17764a;
+  --color-success-soft: #eaf6ef;
+  --color-warning: #96560a;
+  --color-warning-soft: #fef6e7;
+  --color-error: #b42318;
+  --color-error-soft: #fdedec;
+
+  /* ---------- Role tokens ---------- */
+  --background-color-page: var(--color-white);
+  --background-color-surface: var(--color-white);
+  --background-color-subtle: var(--color-neutral-50);
+  --background-color-muted: var(--color-neutral-100);
+  --background-color-brand: var(--color-blue-600);
+  --background-color-brand-hover: var(--color-blue-700);
+  --background-color-brand-pressed: var(--color-blue-800);
+  --background-color-brand-soft: var(--color-blue-50);
+  --background-color-brand-soft-pressed: var(--color-blue-100);
+  --background-color-accent-soft: var(--color-cyan-50);
+  --background-color-inverse: var(--color-navy-950);
+  --background-color-inverse-raised: var(--color-navy-900);
+  --background-color-disabled: var(--color-neutral-200);
+
+  --text-color-primary: var(--color-ink);
+  --text-color-secondary: var(--color-neutral-600);
+  --text-color-muted: var(--color-neutral-500);
+  --text-color-brand: var(--color-blue-600);
+  --text-color-brand-hover: var(--color-blue-700);
+  --text-color-on-brand: var(--color-white);
+  --text-color-on-inverse-muted: var(--color-blue-200);
+  --text-color-accent: var(--color-cyan-500);
+  --text-color-accent-strong: var(--color-cyan-700);
+  --text-color-disabled: var(--color-neutral-500);
+
+  --border-color-default: var(--color-neutral-200);
+  --border-color-strong: var(--color-neutral-300);
+  --border-color-control: var(--color-neutral-400);
+  --border-color-control-hover: var(--color-neutral-600);
+  --border-color-focus: var(--color-blue-600);
+  --border-color-brand: var(--color-blue-600);
+  --border-color-inverse: rgb(255 255 255 / 0.14);
+
+  /* ---------- Radius ---------- */
+  --radius-*: initial;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* ---------- Elevation: three levels, tinted with navy ---------- */
+  --shadow-*: initial;
+  --shadow-resting: 0 1px 2px rgb(10 21 51 / 0.05), 0 1px 3px rgb(10 21 51 / 0.06);
+  --shadow-hover: 0 4px 8px rgb(10 21 51 / 0.06), 0 12px 28px rgb(10 21 51 / 0.1);
+  --shadow-overlay: 0 8px 16px rgb(10 21 51 / 0.1), 0 24px 56px rgb(10 21 51 / 0.2);
+
+  /* ---------- Motion (plan Section 10.1; mirrored in src/lib/motion/tokens.ts) ---------- */
+  --ease-*: initial;
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --transition-duration-instant: 120ms;
+  --transition-duration-fast: 200ms;
+  --transition-duration-moderate: 300ms;
+  --transition-duration-slow: 500ms;
+  --transition-duration-slower: 700ms;
+}
+
+/* Font families come from next/font variables set on <html>. */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --header-height: 64px;
+  --gutter: 20px;
+  --container-max: 1200px;
+  --jump-nav-height: 52px;
+  /* Distance kept clear above a heading that is scrolled to. */
+  --scroll-offset: calc(var(--header-height) + 16px);
+  --reveal-rise: 8px;
+  --rise-distance: 2.5rem;
+  --rise-quiet: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --rise-distance: 4.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 80px;
+    --gutter: 48px;
+    --reveal-rise: 16px;
+  }
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border-color-default);
+  }
+
+  html {
+    scroll-padding-top: var(--scroll-offset);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Product pages: on phones the header scrolls away and only the jump bar sticks. */
+  html:has(main[data-jump-nav]) {
+    --scroll-offset: calc(var(--jump-nav-height) + 16px);
+  }
+
+  @media (min-width: 1024px) {
+    html:has(main[data-jump-nav]) {
+      --scroll-offset: calc(var(--header-height) + var(--jump-nav-height) + 16px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--background-color-page);
+    color: var(--text-color-primary);
+    font-family: var(--font-sans);
+    font-size: clamp(1rem, 0.9755rem + 0.1087vw, 1.0625rem);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  /* Focus is always visible: 2px ring with a 2px offset. */
+  :focus-visible {
+    outline: 2px solid var(--border-color-focus);
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-white);
+  }
+
+  ::selection {
+    background-color: var(--color-blue-100);
+    color: var(--color-ink);
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary {
+    cursor: pointer;
+  }
+
+  dialog {
+    max-width: none;
+    max-height: none;
+    color: inherit;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* ---------- Layout ---------- */
+
+/* 1200px content column with gutters of 20 / 32 / 48px. */
+@utility container-page {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Section padding: 64px on phones, 80px on tablets, 96px on desktop. */
+@utility section-y {
+  padding-block: 4rem;
+  @media (min-width: 768px) {
+    padding-block: 5rem;
+  }
+  @media (min-width: 1024px) {
+    padding-block: 6rem;
+  }
+}
+
+/* Paragraph width capped at about 68 characters. */
+@utility measure {
+  max-width: 68ch;
+}
+
+/* ---------- Type scale: fluid between 360px and 1280px viewports ---------- */
+
+@utility type-display {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 1.663rem + 2.6087vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@utility type-h1 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.875rem, 1.4348rem + 1.9565vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+@utility type-h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.2065rem + 1.3043vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+@utility type-h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.1033rem + 0.6522vw, 1.625rem);
+  line-height: 1.3;
+}
+
+@utility type-h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.125rem, 1.0761rem + 0.2174vw, 1.25rem);
+  line-height: 1.4;
+}
+
+@utility type-lead {
+  font-size: clamp(1.125rem, 1.0761rem + 0.2174vw, 1.25rem);
+  line-height: 1.6;
+}
+
+@utility type-body {
+  font-size: clamp(1rem, 0.9755rem + 0.1087vw, 1.0625rem);
+  line-height: 1.65;
+}
+
+@utility type-small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@utility type-caption {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(0.75rem, 0.7255rem + 0.1087vw, 0.8125rem);
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Interface labels: buttons, navigation, chips. */
+@utility type-label {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* ---------- Components that are easier to express in CSS ---------- */
+
+@layer components {
+  /* Links inside body text are always underlined. */
+  .prose-link,
+  .prose a {
+    color: var(--text-color-brand);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition: color var(--transition-duration-instant) var(--ease-move);
+  }
+
+  .prose-link:hover,
+  .prose a:hover {
+    color: var(--text-color-brand-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  .prose > * + * {
+    margin-block-start: 1em;
+  }
+
+  .prose > h3 {
+    margin-block-start: 1.75em;
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-inline-start: 1.25em;
+  }
+
+  .prose ul {
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li + li {
+    margin-block-start: 0.4em;
+  }
+
+  .prose li::marker {
+    color: var(--color-neutral-400);
+  }
+
+  /* Navigation link underline that grows in from the start edge. */
+  .nav-underline {
+    position: relative;
+  }
+
+  .nav-underline::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -6px;
+    height: 2px;
+    border-radius: 1px;
+    background-color: var(--color-blue-600);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-duration-fast) var(--ease-move);
+  }
+
+  [dir='rtl'] .nav-underline::after {
+    transform-origin: right;
+  }
+
+  .nav-underline:hover::after,
+  .nav-underline[aria-current='page']::after,
+  .nav-underline[aria-expanded='true']::after {
+    transform: scaleX(1);
+  }
+
+  /* Accordion body: animates height through grid rows, content stays in the markup. */
+  .collapsible {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  .collapsible > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .collapsible[data-collapsible='phone'] {
+    transition:
+      grid-template-rows var(--transition-duration-moderate) var(--ease-move),
+      opacity var(--transition-duration-moderate) var(--ease-move);
+  }
+
+  @media (max-width: 767.98px) {
+    .collapsible[data-collapsible='phone'][data-open='false'] {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+
+    .collapsible[data-collapsible='phone'][data-open='false'] > * {
+      visibility: hidden;
+    }
+  }
+
+  /* Hide scrollbars on horizontally scrolling chip rows and thumbnail rails. */
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /*
+   * Category rail: the frame is the size container. The window reads that
+   * width and shows 2–5 cards, each an exact share of the frame, so a resting
+   * position never leaves a card half in view.
+   */
+  .category-frame {
+    container: category-rail / inline-size;
+  }
+
+  .category-window {
+    --category-visible: 2;
+    --category-gap: 1rem;
+    --category-index: 0;
+    padding-top: 0.25rem;
+    overflow: clip;
+  }
+
+  @container category-rail (min-width: 32.5rem) {
+    .category-window {
+      --category-visible: 3;
+      --category-gap: 1.5rem;
+    }
+  }
+
+  @container category-rail (min-width: 45rem) {
+    .category-window {
+      --category-visible: 4;
+    }
+  }
+
+  @container category-rail (min-width: 58.75rem) {
+    .category-window {
+      --category-visible: 5;
+    }
+  }
+
+  .category-track {
+    display: flex;
+    width: 100%;
+    gap: var(--category-gap);
+    transform: translateX(calc(var(--category-index) * -1 * (100% + var(--category-gap)) / var(--category-visible)));
+    transition: transform var(--transition-duration-slow) var(--ease-move);
+  }
+
+  .category-card {
+    flex: 0 0 calc((100% - (var(--category-visible) - 1) * var(--category-gap)) / var(--category-visible));
+    min-width: 0;
+  }
+
+  /* ---------- Motion ----------
+     Marketing text rises through a mask. Opacity finishes first (0.4s of a
+     0.9s travel) so the words are readable while they are still settling.
+     Product information uses the shorter quiet distance. */
+  @keyframes hero-rise {
+    0% {
+      opacity: 0;
+      transform: translateY(var(--rise-distance));
+    }
+    44% {
+      opacity: 1;
+      transform: translateY(calc(var(--rise-distance) * 0.35));
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes quiet-rise {
+    0% {
+      opacity: 0;
+      transform: translateY(var(--rise-quiet));
+    }
+    46% {
+      opacity: 1;
+      transform: translateY(calc(var(--rise-quiet) * 0.3));
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes card-rise {
+    0% {
+      opacity: 0;
+      transform: translateY(var(--rise-distance)) scale(0.94);
+    }
+    44% {
+      opacity: 1;
+      transform: translateY(calc(var(--rise-distance) * 0.35)) scale(0.97);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes pack-rise {
+    from {
+      transform: translateY(22%);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes header-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-0.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .rise-mask {
+    overflow: clip;
+    margin: -0.2rem -0.15rem;
+    padding: 0.2rem 0.15rem;
+  }
+
+  /* Display titles use a tight line box. The mask has to cover the glyphs
+     or the rise clip cuts the heading. */
+  .campaign .rise-mask {
+    margin: -0.85rem -0.2rem;
+    padding: 0.85rem 0.2rem;
+  }
+
+  /* Plays on first paint. Used for the header, page titles and the product name. */
+  .play-rise {
+    animation: hero-rise 0.9s ease-in both;
+  }
+
+  .play-quiet {
+    animation: quiet-rise 0.75s ease-in both;
+  }
+
+  .play-pack {
+    animation: pack-rise 0.9s ease-in both;
+  }
+
+  .play-d1 {
+    animation-delay: 0.08s;
+  }
+
+  .play-d2 {
+    animation-delay: 0.16s;
+  }
+
+  .play-d3 {
+    animation-delay: 0.26s;
+  }
+
+  .site-header.play-rise {
+    animation-name: header-enter;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+  }
+
+  /* Hero copy stays below the mask until its slide is the active one,
+     then rises. A settled slide keeps its text while it moves away. */
+  .hero-line {
+    opacity: 0;
+    transform: translateY(var(--rise-distance));
+  }
+
+  .hero-line.is-settled {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-line.is-playing {
+    animation: hero-rise 0.9s ease-in both;
+    animation-delay: var(--hero-delay, 0s);
+  }
+
+  .hero-pack.is-playing {
+    animation: pack-rise 0.9s ease-in both;
+  }
+
+  .campaign .hero-pack.is-playing {
+    animation: campaign-pack 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Scroll reveals. Hidden only when scripting can show them. */
+  @media (scripting: enabled) {
+    .reveal-target:not(.is-shown) {
+      opacity: 0;
+      transform: translateY(var(--rise-distance));
+    }
+
+    .reveal-target.is-card:not(.is-shown) {
+      transform: translateY(var(--rise-distance)) scale(0.94);
+    }
+
+    .reveal-target.is-quiet:not(.is-shown) {
+      transform: translateY(var(--rise-quiet));
+    }
+
+    .reveal-target.is-shown {
+      animation: hero-rise 0.9s ease-in both;
+      animation-delay: var(--stagger, 0ms);
+    }
+
+    .reveal-target.is-card.is-shown {
+      animation-name: card-rise;
+    }
+
+    .reveal-target.is-quiet.is-shown {
+      animation-name: quiet-rise;
+      animation-duration: 0.75s;
+    }
+  }
+
+  /* Full-bleed product campaigns. Each tone is its own advertisement.
+     One fixed frame at every width, so the pager never drops off a shorter slide. */
+  .campaign {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: stretch;
+    /* The ratio is the frame. min-height 0 stops a long line from stretching one slide. */
+    aspect-ratio: 12 / 5;
+    min-height: 0;
+    overflow: clip;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 2.5rem clamp(6rem, 8vw, 7.5rem) 3.25rem;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-rows: minmax(0, 1fr);
+    column-gap: clamp(1rem, 2.5vw, 2.5rem);
+  }
+
+  /* Room under the pack for its shadow and for the dots, inside the frame. */
+  .campaign-has-controls {
+    padding-bottom: 5rem;
+  }
+
+  a.campaign:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -6px;
+  }
+
+  .campaign[data-tone='sun']:focus-visible {
+    outline-color: var(--border-color-focus);
+  }
+
+  .campaign[data-tone='rose'] {
+    background:
+      radial-gradient(ellipse 42% 70% at 16% 80%, rgb(255 186 206 / 0.3), transparent 70%),
+      linear-gradient(105deg, #3b1226 0%, #7a2348 36%, #f3c3d4 70%, #fbe7ef 100%);
+  }
+
+  .campaign[data-tone='navy'] {
+    background:
+      radial-gradient(ellipse 28% 40% at 16% 18%, rgb(255 214 74 / 0.14), transparent 70%),
+      linear-gradient(155deg, #06101f 0%, #0c2348 52%, #16356e 100%);
+  }
+
+  .campaign[data-tone='sun'] {
+    color: var(--color-ink);
+    background: linear-gradient(200deg, #fff8e8 0%, #ffe7a3 46%, #fffdf6 100%);
+  }
+
+  .campaign[data-tone='sun'] .campaign-copy {
+    order: 2;
+  }
+
+  .campaign[data-tone='sun'] .campaign-product {
+    order: 1;
+  }
+
+  .campaign-sheen,
+  .campaign-glow {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .campaign-sheen {
+    /* Vertical inset stays inside the frame. The side overhang is the drift room. */
+    inset: 0 -6%;
+    z-index: 0;
+    background: repeating-linear-gradient(
+      -16deg,
+      transparent 0 22px,
+      rgb(255 255 255 / 0.045) 22px 23px
+    );
+  }
+
+  [data-active='true'] .campaign-sheen {
+    animation: campaign-drift 8s ease-in-out infinite alternate;
+  }
+
+  .campaign-glow {
+    z-index: 0;
+    width: min(46rem, 70%);
+    top: 0;
+    bottom: 0;
+    border-radius: 50%;
+    filter: blur(8px);
+  }
+
+  .campaign[data-tone='rose'] .campaign-glow,
+  .campaign[data-tone='navy'] .campaign-glow {
+    right: 0;
+    background: radial-gradient(ellipse at 46% 48%, rgb(255 255 255 / 0.62), transparent 62%);
+  }
+
+  .campaign[data-tone='navy'] .campaign-glow {
+    background: radial-gradient(ellipse at 46% 46%, rgb(186 226 246 / 0.55), transparent 62%);
+  }
+
+  .campaign[data-tone='sun'] .campaign-glow {
+    left: 0;
+    background: radial-gradient(ellipse at 54% 46%, rgb(255 255 255 / 0.82), rgb(255 214 90 / 0.35) 42%, transparent 68%);
+  }
+
+  .campaign-copy,
+  .campaign-product {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  .campaign-copy {
+    align-self: center;
+  }
+
+  .campaign-kicker {
+    margin-bottom: 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .campaign[data-tone='rose'] .campaign-kicker {
+    color: #ffd0df;
+  }
+
+  .campaign[data-tone='navy'] .campaign-kicker {
+    color: #f3c94e;
+  }
+
+  .campaign[data-tone='sun'] .campaign-kicker {
+    color: var(--color-blue-700);
+  }
+
+  .campaign-title {
+    max-width: 10ch;
+    font-family: var(--font-heading);
+    font-size: clamp(2.75rem, 5.2vw, 5.6rem);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+  }
+
+  .campaign[data-tone='sun'] .campaign-title {
+    color: var(--color-blue-700);
+  }
+
+  .campaign-support {
+    max-width: 26rem;
+    margin-top: 0.85rem;
+    font-size: clamp(1rem, 1.35vw, 1.3rem);
+    line-height: 1.35;
+  }
+
+  .campaign[data-tone='rose'] .campaign-support,
+  .campaign[data-tone='navy'] .campaign-support {
+    color: rgb(255 255 255 / 0.88);
+  }
+
+  .campaign[data-tone='sun'] .campaign-support {
+    color: var(--color-blue-800);
+  }
+
+  .campaign-caption {
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .campaign[data-tone='sun'] .campaign-caption {
+    color: #6a5420;
+  }
+
+  /* Copy, pack, then the person. The pack sits in front; the portrait keeps a clear face. */
+  .campaign-ad {
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem) minmax(0, 0.82fr);
+  }
+
+  .campaign-ad .campaign-copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .campaign-ad .campaign-product {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .campaign[data-tone='sun'].campaign-ad {
+    grid-template-columns: minmax(0, 0.82fr) minmax(14rem, 22rem) minmax(0, 1fr);
+  }
+
+  .campaign[data-tone='sun'].campaign-ad .campaign-copy {
+    grid-column: 3;
+    grid-row: 1;
+    order: 0;
+  }
+
+  .campaign[data-tone='sun'].campaign-ad .campaign-product {
+    grid-column: 2;
+    grid-row: 1;
+    order: 0;
+  }
+
+  /* Lifestyle plate. It sits behind the pack and fades into the colour field. */
+  .campaign-portrait {
+    position: absolute;
+    /* Above the glow, below the pack and the type. */
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 48%;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .campaign[data-tone='sun'] .campaign-portrait {
+    right: auto;
+    left: 0;
+  }
+
+  .campaign-lifestyle {
+    object-fit: cover;
+    object-position: center 18%;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+  }
+
+  /* The plate is wider than the portrait, so cover shows the whole photo and
+     the face lands on the banner edge. Zoom in and shift the face inward. */
+  .campaign[data-tone='rose'] .campaign-lifestyle,
+  .campaign[data-tone='navy'] .campaign-lifestyle {
+    width: 158% !important;
+    max-width: none !important;
+    height: 132% !important;
+    max-height: none !important;
+    left: -32% !important;
+    right: auto !important;
+    top: -2% !important;
+    bottom: auto !important;
+    object-position: center top;
+  }
+
+  .campaign[data-tone='sun'] .campaign-lifestyle {
+    object-position: center 20%;
+    mask-image: linear-gradient(270deg, transparent 0%, #000 16%, #000 100%);
+  }
+
+  [data-active='true'] .campaign-lifestyle {
+    animation: campaign-life 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .campaign-ad .campaign-title {
+    max-width: 14ch;
+    font-size: clamp(2.15rem, 4.15vw, 4.25rem);
+  }
+
+  .campaign-ad .campaign-support {
+    max-width: 24rem;
+  }
+
+  .campaign-ad .campaign-copy,
+  .campaign-ad .campaign-product {
+    z-index: 2;
+  }
+
+  .campaign-ad .campaign-product {
+    width: 100%;
+    height: 72%;
+    align-self: end;
+  }
+
+  .campaign-ad .campaign-product::before {
+    opacity: 0.45;
+  }
+
+  .campaign-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    max-width: 28rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .campaign-facts li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.32rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.16);
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+
+  .campaign-fact-detail {
+    font-weight: 600;
+  }
+
+  .campaign[data-tone='sun'] .campaign-facts li {
+    background: rgb(33 64 154 / 0.08);
+  }
+
+  .campaign-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 1rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 1rem 0.45rem 1.15rem;
+    border-radius: 999px;
+    background: white;
+    color: #21409a;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .campaign-cta svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .campaign[data-tone='sun'] .campaign-cta {
+    background: #21409a;
+    color: white;
+  }
+
+  .campaign-product {
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+  }
+
+  .campaign-float,
+  .campaign-product .hero-pack {
+    position: absolute;
+    inset: 0;
+  }
+
+  .campaign-float {
+    z-index: 1;
+  }
+
+  [data-active='true'] .campaign-float {
+    animation: campaign-float 4.2s ease-in-out 0.85s infinite alternate;
+  }
+
+  .campaign .hero-pack {
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 18px 14px rgb(0 0 0 / 0.12));
+  }
+
+  .campaign-product::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    left: 6%;
+    right: 6%;
+    top: 6%;
+    bottom: 14%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 46%, rgb(255 255 255 / 0.5), transparent 68%);
+    filter: blur(10px);
+  }
+
+  .campaign[data-tone='navy'] .campaign-product::before {
+    background: radial-gradient(ellipse at 50% 44%, rgb(214 236 255 / 0.42), transparent 70%);
+  }
+
+  .campaign[data-tone='sun'] .campaign-product::before {
+    background: radial-gradient(ellipse at 50% 42%, rgb(255 255 255 / 0.85), transparent 66%);
+  }
+
+  .campaign[data-tone='rose'] .hero-pack {
+    mask-image: radial-gradient(ellipse 98% 96% at 50% 50%, #000 90%, transparent 100%);
+  }
+
+  /* Flat carton faces already fill the frame, so nothing is faded off the sides. */
+  .campaign[data-tone='navy'] .hero-pack,
+  .campaign[data-tone='sun'] .hero-pack {
+    mask-image: none;
+  }
+
+  .campaign[data-tone='navy'].campaign-ad .campaign-product::before,
+  .campaign[data-tone='sun'].campaign-ad .campaign-product::before {
+    opacity: 0;
+  }
+
+  .campaign-motif {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .campaign-motif-rose {
+    width: min(15rem, 26vw);
+    top: 0;
+    left: 0;
+    color: #ffd0df;
+    opacity: 0.55;
+  }
+
+  .campaign-motif-navy {
+    width: min(32rem, 48%);
+    left: 7%;
+    bottom: 11%;
+    color: rgb(186 226 246 / 0.7);
+  }
+
+  .campaign-product::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    left: 12%;
+    right: 12%;
+    bottom: 8%;
+    height: 2.25rem;
+    background: radial-gradient(ellipse, rgb(0 0 0 / 0.42), transparent 72%);
+    filter: blur(8px);
+  }
+
+  .pack-photo {
+    mask-image: radial-gradient(ellipse 98% 94% at 50% 50%, #000 74%, transparent 100%);
+  }
+
+  .pack-photo-panel {
+    mask-image: radial-gradient(ellipse 88% 78% at 50% 46%, #000 40%, transparent 80%);
+  }
+
+  .pack-photo-shot {
+    mask-image: radial-gradient(ellipse 68% 56% at 50% 48%, #000 34%, transparent 74%);
+  }
+
+  .campaign-rays-clip {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .campaign-rays {
+    position: absolute;
+    z-index: 0;
+    /* Ends at the product box, so the spin cannot hang below the frame. */
+    left: -16%;
+    top: -16%;
+    width: 132%;
+    height: 116%;
+    background: repeating-conic-gradient(from 0deg, transparent 0 14deg, rgb(255 186 40 / 0.16) 14deg 16deg);
+    mask-image: radial-gradient(ellipse 70% 62% at 50% 48%, #000 20%, transparent 72%);
+    animation: campaign-spin 42s linear infinite;
+  }
+
+  .campaign-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    width: 2.75rem;
+    height: 2.75rem;
+    translate: 0 -50%;
+  }
+
+  .campaign-nav-prev {
+    left: 0.85rem;
+  }
+
+  .campaign-nav-next {
+    right: 0.85rem;
+  }
+
+  .campaign-pager {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    bottom: clamp(0.65rem, 2.2%, 1.15rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+  }
+
+  @keyframes campaign-pack {
+    from {
+      transform: translate3d(0, 7%, 0);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes campaign-drift {
+    from {
+      transform: translate3d(-3%, 0, 0);
+    }
+    to {
+      transform: translate3d(3%, 0, 0);
+    }
+  }
+
+  @keyframes campaign-float {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(0, -0.55rem, 0);
+    }
+  }
+
+  @keyframes campaign-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes campaign-life {
+    from {
+      transform: scale(1.04);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    /* A 12:5 frame is too short for the support line beside the pack here. */
+    .campaign {
+      aspect-ratio: 2 / 1;
+    }
+
+    .campaign-ad {
+      grid-template-columns: minmax(0, 1fr) minmax(9.5rem, 14rem) minmax(0, 0.72fr);
+    }
+
+    .campaign[data-tone='sun'].campaign-ad {
+      grid-template-columns: minmax(0, 0.72fr) minmax(9.5rem, 14rem) minmax(0, 1fr);
+    }
+
+    .campaign-ad .campaign-title {
+      font-size: clamp(1.7rem, 3.1vw, 2.25rem);
+    }
+
+    .campaign-ad .campaign-product {
+      height: 74%;
+    }
+
+    .campaign-facts li {
+      font-size: 0.72rem;
+    }
+
+    .campaign-cta {
+      margin-top: 0.65rem;
+      min-height: 2.45rem;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    /* A vertical advertisement, not the desktop banner squeezed down. */
+    .campaign {
+      aspect-ratio: 4 / 5;
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(0, 1fr) auto;
+      row-gap: 0.35rem;
+      padding: 1.15rem 1.15rem 4.5rem;
+    }
+
+    .campaign[data-tone] .campaign-copy {
+      order: 0;
+      align-self: end;
+    }
+
+    .campaign[data-tone] .campaign-product {
+      order: -1;
+      height: auto;
+      margin-inline: 1.75rem;
+    }
+
+    .campaign-ad,
+    .campaign[data-tone='sun'].campaign-ad {
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(8.5rem, 1fr) auto;
+    }
+
+    .campaign-ad .campaign-copy,
+    .campaign[data-tone='sun'].campaign-ad .campaign-copy {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .campaign-ad .campaign-product,
+    .campaign[data-tone='sun'].campaign-ad .campaign-product {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .campaign-portrait,
+    .campaign[data-tone='sun'] .campaign-portrait {
+      top: 0;
+      right: 0;
+      bottom: auto;
+      left: 0;
+      width: 100%;
+      height: 52%;
+    }
+
+    .campaign-lifestyle,
+    .campaign[data-tone='rose'] .campaign-lifestyle,
+    .campaign[data-tone='navy'] .campaign-lifestyle,
+    .campaign[data-tone='sun'] .campaign-lifestyle {
+      width: 100% !important;
+      height: 100% !important;
+      left: 0 !important;
+      right: 0 !important;
+      top: 0 !important;
+      bottom: 0 !important;
+      object-position: center 10%;
+      mask-image: linear-gradient(180deg, #000 36%, transparent 94%);
+    }
+
+    .campaign-ad .campaign-title {
+      max-width: 16ch;
+      font-size: clamp(1.7rem, 8vw, 2.2rem);
+    }
+
+    .campaign-ad .campaign-product {
+      height: auto;
+      align-self: stretch;
+    }
+
+    .campaign-facts {
+      margin-top: 0.45rem;
+    }
+
+    .campaign-facts li {
+      padding: 0.22rem 0.5rem;
+      font-size: 0.68rem;
+    }
+
+    .campaign-cta {
+      margin-top: 0.55rem;
+      min-height: 2.35rem;
+      padding: 0.3rem 0.8rem 0.3rem 0.9rem;
+      font-size: 0.82rem;
+    }
+
+    .campaign-title {
+      font-size: clamp(2.35rem, 12vw, 3.15rem);
+    }
+
+    .campaign-support {
+      max-width: none;
+      margin-top: 0.45rem;
+      font-size: 0.98rem;
+    }
+
+    .campaign-kicker {
+      margin-bottom: 0.4rem;
+    }
+
+    .campaign-motif-rose {
+      width: 7.5rem;
+      top: 0;
+      left: 0;
+    }
+
+    .campaign-motif-navy {
+      width: 78%;
+      left: 8%;
+      bottom: auto;
+      top: 58%;
+    }
+
+    .campaign-nav {
+      top: 24%;
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    .campaign-nav-prev {
+      left: 0.55rem;
+    }
+
+    .campaign-nav-next {
+      right: 0.55rem;
+    }
+  }
+
+  /* Hero dot progress indicator. */
+  @keyframes slide-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* ---------- Reduced motion (plan Section 10.3) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .play-rise,
+  .play-quiet,
+  .play-pack,
+  .hero-line,
+  .hero-pack,
+  .reveal-target,
+  .site-header,
+  .campaign-float,
+  .campaign-sheen,
+  .campaign-rays,
+  .campaign-lifestyle {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Print: a product page printed from a browser should be clean. */
+@media print {
+  header,
+  footer,
+  nav,
+  [data-print='hide'] {
+    display: none !important;
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "zefertil",
+    "order": 10,
+    "heading": "Zefertil",
+    "text": "Women's Fertility Support",
+    "cta": { "label": "View product", "href": "/products/zefertil" },
+    "productId": "h4tq8"
+  },
+  {
+    "id": "nervixa",
+    "order": 20,
+    "heading": "Nervixa",
+    "text": "L-methylfolate as Calcium + Pyridoxal 5 Phosphate & Methylcobalamin",
+    "cta": { "label": "View product", "href": "/products/nervixa" },
+    "productId": "m9c3x"
+  },
+  {
+    "id": "scinex-d",
+    "order": 30,
+    "heading": "Scinex-D",
+    "text": "Colecalciferol",
+    "cta": { "label": "View product", "href": "/products/scinex-d" },
+    "productId": "w6pd2"
+  }
+]

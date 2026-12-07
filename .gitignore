@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# environment (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# test and audit output
+coverage/
+test-results/
+playwright-report/
+.lighthouseci/
+
+# draft QR output: test files only, never for print
+qr/draft/
+
+# misc
+.DS_Store
+.tmp/
+*.tsbuildinfo
+.vercel
+
+# local package cache
+.pnpm-store/

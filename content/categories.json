@@ -1,0 +1,58 @@
+[
+  {
+    "id": "womens-health",
+    "slug": "womens-health",
+    "name": "Women's Health",
+    "icon": "venus",
+    "order": 10
+  },
+  {
+    "id": "vitamins-supplements",
+    "slug": "vitamins-supplements",
+    "name": "Vitamins & Supplements",
+    "icon": "pill",
+    "order": 20
+  },
+  {
+    "id": "digestive-health",
+    "slug": "digestive-health",
+    "name": "Digestive Health",
+    "icon": "leaf",
+    "order": 30
+  },
+  {
+    "id": "bone-joint",
+    "slug": "bone-joint",
+    "name": "Bone & Joint",
+    "icon": "bone",
+    "order": 40
+  },
+  {
+    "id": "childrens-health",
+    "slug": "childrens-health",
+    "name": "Children's Health",
+    "icon": "baby",
+    "order": 50
+  },
+  {
+    "id": "immunity",
+    "slug": "immunity",
+    "name": "Immunity",
+    "icon": "shield-check",
+    "order": 60
+  },
+  {
+    "id": "nervous-system",
+    "slug": "nervous-system",
+    "name": "Nervous System",
+    "icon": "brain",
+    "order": 70
+  },
+  {
+    "id": "daily-wellness",
+    "slug": "daily-wellness",
+    "name": "Daily Wellness",
+    "icon": "sun",
+    "order": 80
+  }
+]

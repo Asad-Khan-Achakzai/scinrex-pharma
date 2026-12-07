@@ -1,0 +1,80 @@
+{
+  "status": "draft",
+  "title": "Privacy policy",
+  "summary": "How this website handles information about its visitors.",
+  "sections": [
+    {
+      "id": "who-we-are",
+      "title": "Who we are",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "This website is operated by Scinrex Pharma, Karachi, Pakistan. It provides information about the company and its products."
+        }
+      ]
+    },
+    {
+      "id": "contact-form",
+      "title": "Information you send us",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "When you use the contact form, we receive the details you enter: your name, your email address, your phone number if you give one, the type of enquiry, the product you select if any, and your message."
+        },
+        {
+          "type": "paragraph",
+          "text": "These details are sent to us by email so that we can reply to you. This website does not keep a copy: it has no database and stores no submissions."
+        },
+        {
+          "type": "paragraph",
+          "text": "Please do not include sensitive personal or medical information in your message."
+        }
+      ]
+    },
+    {
+      "id": "service-providers",
+      "title": "Service providers",
+      "body": [
+        { "type": "paragraph", "text": "We use the following providers to run this website:" },
+        {
+          "type": "list",
+          "items": [
+            "Vercel hosts the website. Like any web host, it processes technical data such as your IP address in order to deliver pages, and it collects anonymous page-speed measurements that are not linked to you.",
+            "Resend delivers contact form messages to our inbox.",
+            "Cloudflare Turnstile protects the contact form from automated abuse. It runs only on the contact page and checks technical signals from your browser."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies and tracking",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "This website does not use advertising or analytics cookies and does not track you across other websites."
+        }
+      ]
+    },
+    {
+      "id": "qr-codes",
+      "title": "QR codes on packaging",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Scanning the QR code on a product pack opens that product's information page. The link identifies the product only. It does not identify you or the individual pack."
+        }
+      ]
+    },
+    {
+      "id": "your-requests",
+      "title": "Your requests",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "To ask what information we hold from an enquiry you sent, or to ask us to delete it, contact us using the details on the contact page."
+        }
+      ]
+    }
+  ]
+}

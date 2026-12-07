@@ -1,0 +1,12 @@
+[
+  {
+    "id": "scinrex-pharma",
+    "name": "Scinrex Pharma",
+    "addressLines": ["Karachi, Pakistan"]
+  },
+  {
+    "id": "sois-life-sciences",
+    "name": "SOIS Life Sciences",
+    "addressLines": ["G-77, S.I.T.E., Super Highway,", "Phase-II, Karachi, Pakistan."]
+  }
+]

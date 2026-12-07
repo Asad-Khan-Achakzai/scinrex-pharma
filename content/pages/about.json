@@ -1,0 +1,72 @@
+{
+  "status": "draft",
+  "title": "About us",
+  "summary": "Scinrex Pharma shares product information for consumers and healthcare professionals from Karachi.",
+  "seo": {
+    "title": "About Scinrex Pharma",
+    "description": "Scinrex Pharma shares product information for consumers and healthcare professionals from Karachi. The company is owned by Pashtoon yar achankzai (Muhib ullah)."
+  },
+  "sections": [
+    {
+      "id": "story",
+      "title": "Clear information for every listed product",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Scinrex Pharma is a pharmaceutical company in Karachi, Pakistan. This website gathers the products currently listed, so a reader can open a product and see its details in one place."
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Our approach",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Each product page follows the record supplied for that product. The name, composition, pack size and storage notes stay with the product, and the page does not add claims beyond that record."
+        }
+      ]
+    },
+    {
+      "id": "readers",
+      "title": "Who it is for",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "One path is for someone reading a Scinrex pack. Another is for a healthcare professional who wants the composition and pack details in a single view. Both start from the same catalogue."
+        }
+      ]
+    },
+    {
+      "id": "reach",
+      "title": "How to reach us",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Product questions and distribution enquiries can be sent from the contact page. The company office is in Karachi."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "title": "Why Scinrex Pharma",
+      "body": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "A catalogue you can browse. Products are grouped by health area, and further areas appear as more products are listed.",
+            "Details kept with the product. Composition, directions and storage sit on the product page.",
+            "The same record for every reader. Patients and healthcare professionals see one product entry.",
+            "A direct enquiry. Questions go to Scinrex Pharma from the contact page."
+          ]
+        }
+      ]
+    }
+  ],
+  "owner": {
+    "name": "Pashtoon yar achakzai",
+    "knownAs": "Muhib ullah",
+    "summary": "Pashtoon yar achakzai (Muhib ullah) is the owner of Scinrex Pharma. He leads the company from Karachi and is responsible for the products presented on this website. Readers can review a listed product here, and they can write to the company when they need an answer to a product or distribution question."
+  }
+}
