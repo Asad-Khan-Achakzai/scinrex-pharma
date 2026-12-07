@@ -8,13 +8,13 @@
 /**
  * The canonical production origin, for example "https://www.example.com".
  *
- * Deliberately a constant and not an environment variable: every printed QR
- * code encodes this value, so it must not be changeable per deployment.
+ * Read from PRODUCTION_ORIGIN so the live domain is set in the host
+ * environment, not in source. Printed QR codes encode this value, so the
+ * production value must stay the same once packs are printed.
  *
- * It is `null` until the company confirms the production domain (decision D1).
- * While it is `null`, production builds and QR generation refuse to run.
+ * While it is unset, production builds and QR release refuse to run.
  */
-export const PRODUCTION_ORIGIN: string | null = null;
+export const PRODUCTION_ORIGIN: string | null = process.env.PRODUCTION_ORIGIN?.trim() || null;
 
 export const SITE_NAME = 'Scinrex Pharma';
 

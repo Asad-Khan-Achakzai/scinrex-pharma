@@ -59,7 +59,7 @@ async function main() {
   const problems = productionOriginProblems(origin);
   if (release && problems.length > 0) {
     fail(
-      `Cannot release QR codes:\n${problems.map((p) => `  - ${p}`).join('\n')}\n\nSet PRODUCTION_ORIGIN in src/lib/config/site.ts first.`,
+      `Cannot release QR codes:\n${problems.map((p) => `  - ${p}`).join('\n')}\n\nSet the PRODUCTION_ORIGIN environment variable first.`,
     );
   }
 
